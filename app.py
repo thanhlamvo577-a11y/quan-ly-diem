@@ -34,7 +34,9 @@ def xep_loai(diem):
 df["Xep_loai"] = df["Tong_ket"].apply(xep_loai)
 
 st.subheader("Bảng điểm")
-st.dataframe(df, hide_index=True)
+ten_cot = {"Ho_ten": "Họ tên", "Chuyen_can": "Chuyên cần", "Giua_ky": "Giữa kỳ",
+           "Cuoi_ky": "Cuối kỳ", "Tong_ket": "Tổng kết", "Xep_loai": "Xếp loại"}
+st.dataframe(df.rename(columns=ten_cot), hide_index=True)
 
 # 4. Thống kê
 diem_tb = df["Tong_ket"].mean()
