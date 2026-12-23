@@ -11,7 +11,8 @@ st.title("QUẢN LÝ ĐIỂM SINH VIÊN")
 
 # 1. Tạo DataFrame
 data = {
-    "Ho_ten": ["An", "Bình", "Chi", "Dũng", "Hà", "Lan", "Minh", "Nam", "Phúc", "Trang"],
+    "Ho_ten": ["Phạm Thùy An", "Trần Thị Bình", "Lương Hà Chi", "Nguyễn Chí Dũng", "Hoàng Thị Hà",
+               "Võ Ngọc Lan", "Đặng Quang Minh", "Vũ Hoàng Nam", "Trịnh Anh Phúc", "Đàm Thu Trang"],
     "Chuyen_can": [8, 9, 7, 10, 8, 5, 9, 4, 8, 10],
     "Giua_ky": [7.5, 8, 6, 9, 7, 5.5, 8.5, 4.5, 7, 9.5],
     "Cuoi_ky": [8, 8.5, 6.5, 9, 7.5, 6, 9, 4, 8, 9.5],
@@ -43,11 +44,10 @@ cao_nhat = df.loc[df["Tong_ket"].idxmax()]
 thap_nhat = df.loc[df["Tong_ket"].idxmin()]
 so_dat = (df["Tong_ket"] >= 5).sum()
 
-st.subheader("Thống kê")
-st.write(f"Điểm trung bình của lớp: **{diem_tb:.2f}**")
-st.write(f"Điểm cao nhất: **{cao_nhat['Ho_ten']}** ({cao_nhat['Tong_ket']})")
-st.write(f"Điểm thấp nhất: **{thap_nhat['Ho_ten']}** ({thap_nhat['Tong_ket']})")
-st.write(f"Số sinh viên đạt: **{so_dat}/{len(df)}**")
+print(f"Điểm trung bình của lớp: {diem_tb:.2f}")
+print(f"Cao nhất: {cao_nhat['Ho_ten']} ({cao_nhat['Tong_ket']})")
+print(f"Thấp nhất: {thap_nhat['Ho_ten']} ({thap_nhat['Tong_ket']})")
+print(f"Số sinh viên đạt: {so_dat}/{len(df)}")
 
 # 5. Chọn một sinh viên
 st.subheader("Tra cứu sinh viên")
@@ -59,14 +59,16 @@ st.write(f"Cuối kỳ: {sv['Cuoi_ky']}")
 st.write(f"Điểm tổng kết: {sv['Tong_ket']}")
 st.write(f"Xếp loại: {sv['Xep_loai']}")
 
-# 6. Biểu đồ cột
+# 6. Biểu đồ cột ngang
 st.subheader("Biểu đồ điểm tổng kết")
-fig, ax = plt.subplots(figsize=(10, 5))
-ax.bar(df["Ho_ten"], df["Tong_ket"])
+fig, ax = plt.subplots(figsize=(10, 6))
+ax.barh(df["Ho_ten"], df["Tong_ket"])
+ax.invert_yaxis()
 ax.set_title("Điểm tổng kết của 10 sinh viên")
-ax.set_xlabel("Sinh viên")
-ax.set_ylabel("Điểm")
-ax.set_ylim(0, 10)
+ax.set_xlabel("Điểm")
+ax.set_ylabel("Sinh viên")
+ax.set_xlim(0, 10)
+plt.tight_layout()
 st.pyplot(fig)
 
 # Thông tin người tạo (chữ nhỏ)
